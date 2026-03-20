@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trace-agent"
+version = "0.1.0"
+description = "Distributed tracing for multi-agent systems. Track tool calls, LLM API hops, agent-to-agent handoffs, and decision paths across agent swarms."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Muhammad Rashid" },
+]
+keywords = [
+    "tracing",
+    "agents",
+    "multi-agent",
+    "opentelemetry",
+    "observability",
+    "LLM",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Monitoring",
+]
+dependencies = [
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+rich = ["rich>=13.0"]
+all = [
+    "rich>=13.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "rich>=13.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/muhammadrashid4587/trace-agent"
+Repository = "https://github.com/muhammadrashid4587/trace-agent"
+Issues = "https://github.com/muhammadrashid4587/trace-agent/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.hatch.build.targets.wheel]
+packages = ["trace_agent"]
